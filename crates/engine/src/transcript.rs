@@ -45,9 +45,9 @@ pub fn speech_available() -> bool {
     asr::available()
 }
 
-/// A recogniser's transcript as FilmCraft saves it. craft-asr's [`asr::Transcript`] has the same
-/// fields and serialized form as [`Transcript`]; FilmCraft keeps its own type for the project file
-/// and its FilmCraft-only lookups, and converts here, where a [`Transcriber`] hands one over.
+/// A recogniser's transcript as MOGA Film saves it. craft-asr's [`asr::Transcript`] has the same
+/// fields and serialized form as [`Transcript`]; MOGA Film keeps its own type for the project file
+/// and its MOGA Film-only lookups, and converts here, where a [`Transcriber`] hands one over.
 pub fn from_asr(t: asr::Transcript) -> Transcript {
     use filmcraft_project::transcript::{Speaker, Word};
     Transcript {

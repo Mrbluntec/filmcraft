@@ -52,7 +52,7 @@ jobs:
       # Build and sign the Flatpak OCI layout, but push it only from the flatpak-oci job below.
       stage-flatpak-oci: true
       app-name: filmcraft
-      app-title: FilmCraft
+      app-title: MOGA Film
       craft-fonts-ref: b076417b5880bd4154bd22f00695b1d28c6bea83
       web-craft-fonts: true
       version: ${{ inputs.version }}

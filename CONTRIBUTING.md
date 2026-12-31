@@ -1,4 +1,4 @@
-# Contributing to FilmCraft
+# Contributing to MOGA Film
 
 Thanks for helping. Before you start:
 

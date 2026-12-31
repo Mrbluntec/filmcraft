@@ -1,4 +1,4 @@
-//! Map FilmCraft's scope controls and selected picture to the shared GPU renderer.
+//! Map MOGA Film's scope controls and selected picture to the shared GPU renderer.
 use super::{ColorSpace, FilmcraftApp, FrameKey, LEVEL_ROWS, ParadeType, Rect, Scale, ScopeKind, ScopesState, WaveformType, frame_signal, hash_of, polar};
 use craft_scopes::{
     self as shared,
@@ -136,7 +136,7 @@ pub(super) fn paint(ui: &egui::Ui, area: Rect, shown: &[ScopeKind], textures: &[
 }
 
 // Both GPU clouds use Cb right, Cr up with red at the matrix's red angle.
-// Transform only the four texture corners, just like FilmCraft's target boxes.
+// Transform only the four texture corners, just like MOGA Film's target boxes.
 // The first and last texel centres span ±VECTOR_EXTENT.
 fn vector_mesh(square: Rect, red: f32, texture: egui::TextureId, tint: egui::Color32) -> egui::Mesh {
     let n = shared::Params::default().vector_size as f32;

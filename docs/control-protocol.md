@@ -27,8 +27,8 @@ MCP add-ons default to 9876, a frequent neighbour of a video editor. If the port
 (already in use) or the token is missing, the app still starts but says so on stderr, in the log
 file and in the status bar, and the app's own `ui.inspect` state (read in-process, by the UI and
 test harnesses) reports it under `control` (`{port, listening, error}`). A listener that failed to
-start serves no requests, so the CLI / MCP bridge cannot read that state from it. A bridge that reaches a server which is not FilmCraft reports
-"not a FilmCraft control server: something else is listening on this port".
+start serves no requests, so the CLI / MCP bridge cannot read that state from it. A bridge that reaches a server which is not MOGA Film reports
+"not a MOGA Film control server: something else is listening on this port".
 
 An unauthenticated peer is closed at the authentication deadline. A request that waits past its
 reply deadline is not run. Socket I/O also has a timeout; reconnect after a closed connection.
@@ -93,7 +93,7 @@ still apply. `engine.commands` and the menus always show the selection's enablem
 **Focus.** Driving the app never steals the user's keyboard. Started with `--control`, the app opens
 without activating itself. UI requests and screenshots that need a rendered frame bring the window
 forward without making it key (macOS `orderFrontRegardless`), so the user's typing keeps going to
-the app they are in. Only an explicit `ui.focus {}` activates FilmCraft. Injected keys work on
+the app they are in. Only an explicit `ui.focus {}` activates MOGA Film. Injected keys work on
 focused widgets even when the native window is in the background.
 
 `ui.focus {id}` targets an enabled, visible widget registered with a real egui response. It rejects
@@ -247,7 +247,7 @@ Keyboard Shortcuts…, ⌥⌘K) uses ids
 
 ## Agents in the open window
 
-While agents may use FilmCraft (Settings › AI Integrations › Let AI agents use this window,
+While agents may use MOGA Film (Settings › AI Integrations › Let AI agents use this window,
 `integrations.connectAgents`; with the suite's `AI-MCP` flag the ArtCraft Launcher's switch
 instead), the app runs a second server for them (`craft_automation::agents::AgentLink`), separate
 from `--control`: loopback only, on Settings › AI Integrations › Control Port (0 picks a free one), with the token in `agent-token`
@@ -262,8 +262,8 @@ authenticates once with the challenge handshake (`auth.challenge {clientNonce}` 
 ## MCP
 `filmcraft-cli mcp` serves MCP on stdio; the MCP client starts it, registered by the CLI's absolute
 path (setup for both routes: [agents.md § Setting up an MCP client](agents.md#setting-up-an-mcp-client)).
-Plain `mcp` drives the open window while agents may use FilmCraft (above); while they may but
-FilmCraft is closed, When FilmCraft Is Closed (`--when-closed`) opens it, works headless or answers
+Plain `mcp` drives the open window while agents may use MOGA Film (above); while they may but
+MOGA Film is closed, When MOGA Film Is Closed (`--when-closed`) opens it, works headless or answers
 an error; while they may not, it works headless; `--headless` (or `--demo` / `--project p.fcproj`) always runs an in-process session, not
 confined to folders yet. `--bridge 127.0.0.1:9886` to an app started with `--control` still works
 for now; it is deprecated. Tools: `command_list`, `command_run`,
@@ -321,7 +321,7 @@ window's first control that is not a text field, and closing the window gives it
 The panels use craft-ui's shared docking with its split-tree settings. Its control commands
 (`window.panel.move`, `.float`, `.dock`, `.activate`, `.close`, `.closeGroup`, `.closeOthers`,
 `.minimize`, `.layout`; see craft-libs `docs/ui-docking.md`) route here too; the three
-commands above are FilmCraft's names for `window.panel.float`, `.dock` and `.close`.
+commands above are MOGA Film's names for `window.panel.float`, `.dock` and `.close`.
 
 `window.dockAction` accepts `{action}` using the shared docking action's JSON form. It
 covers tab moves and ordering, split and floating geometry, activation, and closing.

@@ -1,11 +1,11 @@
-//! Agents in the open window. While agents may use FilmCraft, the app serves its control channel on loopback for them, with a token kept in its
+//! Agents in the open window. While agents may use MOGA Film, the app serves its control channel on loopback for them, with a token kept in its
 //! data folder, and publishes where in `agent-connection.json` beside it; `filmcraft-cli mcp` reads
-//! that file on every tool call. Who lets agents in: without the suite's `AI-MCP` flag FilmCraft's
+//! that file on every tool call. Who lets agents in: without the suite's `AI-MCP` flag MOGA Film's
 //! own Settings ▸ AI Integrations (`connectAgents`, off by default); with the flag only the ArtCraft
 //! Launcher's switch (Settings › AI agents). When that turns off, the server stops and the file goes, without a
 //! restart. The link, the switch and the Agents page are the framework's
 //! (`craft::automation::agents`, `craft::automation::ui::agents`): while the link runs, its server's requests are
-//! the app's control channel, run through FilmCraft's own control methods ([`crate::control::handle`]).
+//! the app's control channel, run through MOGA Film's own control methods ([`crate::control::handle`]).
 //!
 //! `filmcraft --control` manages its own server for the whole run instead; the Agents page then says
 //! the launch options manage the connection.
@@ -56,8 +56,8 @@ impl Agents {
         self.switch.as_ref().is_some_and(AgentSwitch::mcp_flag)
     }
 
-    /// Whether agents may use FilmCraft now, with `settings` as Settings ▸ AI Integrations: with the
-    /// `AI-MCP` flag the launcher's switch, without it FilmCraft's own consent (`connectAgents`).
+    /// Whether agents may use MOGA Film now, with `settings` as Settings ▸ AI Integrations: with the
+    /// `AI-MCP` flag the launcher's switch, without it MOGA Film's own consent (`connectAgents`).
     pub fn allowed(&self, settings: &Integrations) -> bool {
         let own = settings.connect_agents;
         self.switch.as_ref().map_or(own, |switch| switch.allows(own))
@@ -85,7 +85,7 @@ mod tests {
 
     /// A link whose file work is done when `sync` returns.
     fn link(dir: &std::path::Path) -> AgentLink {
-        AgentLink::new(Some(dir.to_path_buf()), "FilmCraft test").jobs(Arc::new(craft::host::InlineJobs))
+        AgentLink::new(Some(dir.to_path_buf()), "MOGA Film test").jobs(Arc::new(craft::host::InlineJobs))
     }
 
     /// The link follows the launcher's switch without a restart: on, it listens and publishes the
@@ -126,7 +126,7 @@ mod tests {
         assert!(read_connection(dir.path()).unwrap().is_none(), "and its connection file is gone");
     }
 
-    /// Without the suite's `AI-MCP` flag the launcher's switch means nothing: FilmCraft's own
+    /// Without the suite's `AI-MCP` flag the launcher's switch means nothing: MOGA Film's own
     /// Settings ▸ AI Integrations (`connectAgents`) lets agents in and keeps them out again, without
     /// a restart; nothing listens by default.
     #[test]
@@ -141,7 +141,7 @@ mod tests {
 
         settings.connect_agents = true;
         agents.sync(&settings, &ctx);
-        let port = agents.status().port.expect("listening once agents are on in FilmCraft");
+        let port = agents.status().port.expect("listening once agents are on in MOGA Film");
         assert!(read_connection(dir.path()).unwrap().is_some_and(|c| c.port == port), "and plain `mcp` can find the window");
 
         settings.connect_agents = false;

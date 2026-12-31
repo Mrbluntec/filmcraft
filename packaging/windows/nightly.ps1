@@ -19,7 +19,7 @@ function Get-NightlyArchiveSpec([string] $Version, [string] $Arch) {
     UnsignedArchive = "filmcraft-$Version-windows-x86_64-nightly.unsigned.zip"
     Executables = @('filmcraft.exe')
     Channel = 'nightly-v1'
-    AppId = 'ai.storyteller.filmcraft.nightly-v1'
+    AppId = 'ec.moga.film.nightly-v1'
   }
 }
 
@@ -45,7 +45,7 @@ function Get-NightlySourceState([string] $RepositoryRoot) {
 }
 
 function Assert-NightlyFlavor([string] $ProductName, [string] $VersionOutput, [string] $ExpectedVersion) {
-  if ($ProductName -ne 'FilmCraft Nightly' -or $VersionOutput -cne "FilmCraft $ExpectedVersion (nightly-v1)") {
+  if ($ProductName -ne 'MOGA Film Nightly' -or $VersionOutput -cne "MOGA Film $ExpectedVersion (nightly-v1)") {
     throw 'the executable is not the compiled nightly-v1 flavor'
   }
 }
@@ -104,7 +104,7 @@ $VersionInfo = (Get-Item -LiteralPath $Exe).VersionInfo
 $ProductName = $VersionInfo.ProductName
 if ($VersionInfo.ProductVersion -cne $Version) { throw 'nightly PE ProductVersion differs from the feed identity' }
 # Check the embedded build flavor before invoking even the side-effect-free version query.
-if ($ProductName -ne 'FilmCraft Nightly') { throw 'nightly executable is missing the embedded build flavor' }
+if ($ProductName -ne 'MOGA Film Nightly') { throw 'nightly executable is missing the embedded build flavor' }
 $VersionOutput = (& $Exe --version | Out-String).Trim()
 if ($LASTEXITCODE -ne 0) { throw 'nightly --version query failed' }
 Assert-NightlyFlavor $ProductName $VersionOutput $Version

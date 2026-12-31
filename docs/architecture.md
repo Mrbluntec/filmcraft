@@ -2,7 +2,7 @@
 
 > **Last reviewed:** 2026-10-10 · **Last updated:** 2026-12-10 · **Change:** trivial (AVI `vprp` added to the sources of the pixel aspect ratio, #5708) · **Target:** Adobe Premiere Pro 2026 (26.5.2)
 
-FilmCraft is a Cargo workspace of small crates with strictly enforced layering. The engine is
+MOGA Film is a Cargo workspace of small crates with strictly enforced layering. The engine is
 headless: every feature can be reached without a window, and the egui UI is one client among the
 CLI, the JSON control channel and the MCP server.
 
@@ -69,7 +69,7 @@ and `filmcraft-cli`.
 | `engine` | L4 | `Session`, command registry, undo history, media pool, jobs, interchange glue |
 | `ui-egui` | L5 | the egui frontend: docking, panels, timeline, monitors, playback, control-channel handlers |
 | `automation` | L5 | MCP server (`rmcp`, stdio), headless or bridged to the running app |
-| `platform` | L5 | OS media FFI only: hardware video decoding (VideoToolbox H.264 / HEVC / VP9 / AV1 on macOS; Media Foundation / Direct3D 11 H.264 / HEVC / VP8 / VP9 / AV1 on Windows; VA-API H.264 / HEVC / VP8 / VP9 / AV1 and NVDEC H.264 / HEVC / VP8 on Linux, with our own parsers and DPBs driving the stateless hardware; a no-op elsewhere) behind `codecs::VideoDecoder`, with transparent fallback to our decoders, and hardware H.264 encoding (VideoToolbox, opt-in) and H.265 encoding (VideoToolbox, the only H.265 encoder; the format exists only where a hardware encoder does) and NVIDIA NVENC H.264 (Windows and 64-bit Linux, opt-in), H.265 (Windows and 64-bit Linux, FilmCraft's only H.265 encoder there), and AV1 Main 8-bit / Main 10 HDR encoding (Windows only) behind `export::VideoEncoder`; H.264 declines to the built-in encoder for what the hardware does not take; AV1 and H.265 have no software fallback; lowers the priority of background job threads (macOS: default QoS at relative priority −15, [ADR 0002](adr/0002-background-thread-priority.md)). The one crate allowed `unsafe` ([ADR 0001](adr/0001-platform-ffi.md), [README](../crates/platform/README.md)) |
+| `platform` | L5 | OS media FFI only: hardware video decoding (VideoToolbox H.264 / HEVC / VP9 / AV1 on macOS; Media Foundation / Direct3D 11 H.264 / HEVC / VP8 / VP9 / AV1 on Windows; VA-API H.264 / HEVC / VP8 / VP9 / AV1 and NVDEC H.264 / HEVC / VP8 on Linux, with our own parsers and DPBs driving the stateless hardware; a no-op elsewhere) behind `codecs::VideoDecoder`, with transparent fallback to our decoders, and hardware H.264 encoding (VideoToolbox, opt-in) and H.265 encoding (VideoToolbox, the only H.265 encoder; the format exists only where a hardware encoder does) and NVIDIA NVENC H.264 (Windows and 64-bit Linux, opt-in), H.265 (Windows and 64-bit Linux, MOGA Film's only H.265 encoder there), and AV1 Main 8-bit / Main 10 HDR encoding (Windows only) behind `export::VideoEncoder`; H.264 declines to the built-in encoder for what the hardware does not take; AV1 and H.265 have no software fallback; lowers the priority of background job threads (macOS: default QoS at relative priority −15, [ADR 0002](adr/0002-background-thread-priority.md)). The one crate allowed `unsafe` ([ADR 0001](adr/0001-platform-ffi.md), [README](../crates/platform/README.md)) |
 | `filmcraft` | L6 | desktop binary: eframe/wgpu window, cpal audio output, file dialogs, native macOS menu, TCP control server |
 | `filmcraft-cli` | L6 | headless CLI: `exec`, `run`, `inspect`, `describe`, `commands`, `import`, `export`, `render`, `probe`, `mcp`; `--bridge` targets the running app |
 | `filmcraft-web` | L6 | the browser app (wasm32): eframe web runner on WebGPU/WebGL2, Blob-backed services, OPFS recovery, WebAudio, WebCodecs, `window.filmcraft` API ([web.md](web.md)) |
@@ -491,7 +491,7 @@ stereo / mono track ──5.1 panner───┼─► 5.1 submix / 5.1 Mix ─�
   `MixerStrip::lanes` (`pan51.x`, `pan51.y` −100…100, `pan51.center` 0…100 %, `pan51.lfe` dB): a
   lane without keyframes stores the static value, so no new project fields were needed and the
   puck is automatable like any lane.
-- **Maths** (`audio_dsp::channels`). 5.1 order is L, R, C, LFE, Ls, Rs everywhere inside FilmCraft.
+- **Maths** (`audio_dsp::channels`). 5.1 order is L, R, C, LFE, Ls, Rs everywhere inside MOGA Film.
   Downmix is ITU-R BS.775 (`Lo = L + k·C + k·Ls`, `Ro = R + k·C + k·Rs`, mono
   `M = k·L + k·R + C + ½·Ls + ½·Rs`, `k = 1/√2`, LFE omitted); upmix puts mono on C and stereo on
   L/R. The panner splits a point source front/rear and left/right with the sine/cosine
@@ -621,7 +621,7 @@ frame (Y'CbCr/RGB + metadata) ─► source colour space: Interpret Footage over
   primaries, a Dolby Vision record does when its base layer is HDR (`codecs::base_layer_color`);
   else the metadata holds a default (BT.709 transfer and primaries, the matrix by frame
   size). Where the reader tracks the source of each value, `media.colorInfo`'s `assumed`
-  and `probe`'s `video.color_assumed` flag defaults and approximations. FilmCraft reads
+  and `probe`'s `video.color_assumed` flag defaults and approximations. MOGA Film reads
   matrix code 10 (BT.2020 constant luminance) as BT.2020 non-constant luminance and
   marks that approximation as assumed. Code 9 specifies it explicitly and leaves the
   flag clear. The MPEG transport stream reader reports neither flag for H.264 or HEVC.

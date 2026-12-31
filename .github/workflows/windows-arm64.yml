@@ -31,6 +31,6 @@ jobs:
     uses: storytold/craft-common-actions/.github/workflows/windows-arm64.yml@main
     with:
       app-name: filmcraft
-      app-dir: FilmCraft
-      install-relative-path: Programs/ArtCraft/FilmCraft
+      app-dir: MOGA Film
+      install-relative-path: Programs/ArtCraft/MOGA Film
       install-scope: perUser

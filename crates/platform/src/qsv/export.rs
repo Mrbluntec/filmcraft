@@ -1,4 +1,4 @@
-//! Intel Quick Sync Video export encoder for FilmCraft.
+//! Intel Quick Sync Video export encoder for MOGA Film.
 //!
 //! [`factory`] is registered with `filmcraft_export::register_encoder`.
 

@@ -93,7 +93,7 @@ fn rows(app: &FilmcraftApp) -> Vec<Row> {
         }
         let row = match label_choice_of(c.id) {
             // Edit ▸ Label and Markers ▸ Add Colored Marker items carry the names and colours from Settings ▸ Labels:
-            // a name the user typed is shown as typed, a name FilmCraft ships is translated
+            // a name the user typed is shown as typed, a name MOGA Film ships is translated
             Some(l) => {
                 let name = prefs.labels.name(l);
                 Row::new(c.menu, c.id, crate::panels::labels::menu_name(&prefs.labels, l)).english(name).swatch(crate::panels::labels::rgba(
@@ -212,7 +212,7 @@ pub fn build(app: &FilmcraftApp) -> MenuBar {
     bar
 }
 
-/// FilmCraft's flat Appearance menu uses the shared theme commands and labels.
+/// MOGA Film's flat Appearance menu uses the shared theme commands and labels.
 fn theme_menu(app: &FilmcraftApp, labels: &ThemeLabels) -> Node {
     use craft::theme::{Mode, ModeChoice};
     let shown = crate::appearance::fixed_theme(&app.theme.shown(&Scope::Suite));
@@ -274,7 +274,7 @@ pub(crate) fn sync(app: &mut FilmcraftApp, ctx: &egui::Context) {
         let bar = &app.menu_bar;
         let clashes = native.sync_with(&(revision.source, revision.count, generation), || {
             let label = |english: &'static str| translate(english);
-            mac_layout(&native_quit(bar), &LayoutOptions::new("FilmCraft").label(&label))
+            mac_layout(&native_quit(bar), &LayoutOptions::new("MOGA Film").label(&label))
         });
         for clash in clashes {
             log::warn!("the {} shortcut clashes with {}: {}", clash.shortcut.portable(), clash.system, clash.resolution);

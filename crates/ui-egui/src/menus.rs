@@ -201,14 +201,14 @@ pub const UI_COMMANDS: &[UiCommand] = &[
     uic!("mode.export", "Export", ["File", "Export"], Some("Cmd+M")),
     uic!("help.discord", "Join the ArtCraft Discord…", ["Help"], None),
     uic!("help.website", "ArtCraft Website", ["Help"], None),
-    uic!("help.appPage", "FilmCraft on getartcraft.com", ["Help"], None),
-    uic!("help.github", "FilmCraft on GitHub", ["Help"], None),
+    uic!("help.appPage", "MOGA Film on getartcraft.com", ["Help"], None),
+    uic!("help.github", "MOGA Film on GitHub", ["Help"], None),
     uic!("help.reportIssue", "Report an Issue…", ["Help"], None),
     uic!("help.revealLogFiles", "Reveal Log Files…", ["Help"], None),
     uic!("help.systemInfo", "System Info…", ["Help"], None),
     uic!("help.systemCompatibilityReport", "System Compatibility Report…", ["Help"], None),
     uic!("app.checkForUpdates", "Check for Updates…", ["Help"], None),
-    uic!("app.about", "About FilmCraft", ["Help"], None),
+    uic!("app.about", "About MOGA Film", ["Help"], None),
     uic!("app.keyboardShortcuts", "Keyboard Shortcuts…", ["Edit"], Some("Cmd+Alt+K")),
     uic!("app.settings.general", "General…", ["Edit", "Preferences"], Some("Cmd+,")),
     uic!("app.settings.appearance", "Appearance…", ["Edit", "Preferences"], None),
@@ -953,7 +953,7 @@ fn route_command(
                 crate::panels::settings::set_mode(app, ctx, mode);
                 Ok(Value::Null)
             }
-            _ => Err("not a theme command FilmCraft runs: choose a theme in Settings ▸ Appearance".into()),
+            _ => Err("not a theme command MOGA Film runs: choose a theme in Settings ▸ Appearance".into()),
         };
     }
     if id == "file.exportFrame" {
@@ -1525,7 +1525,7 @@ fn put_clip_names_on_system_clipboard(app: &FilmcraftApp, ctx: &egui::Context) {
 /// holds the clip names Copy put there. `pasted` is the content the platform delivered with the
 /// paste event (the web); elsewhere the clipboard is read here.
 ///
-/// A Paste key whose command FilmCraft's own clipboard leaves disabled still reaches this in the panels it serves
+/// A Paste key whose command MOGA Film's own clipboard leaves disabled still reaches this in the panels it serves
 /// ([`pastes_system_media`]).
 fn paste_clipboard_media(
     app: &mut FilmcraftApp,
@@ -1739,13 +1739,13 @@ mod tests {
         }
         assert!(route(&mut app, &ctx, &theme.id, json!({"mode": "system", "dark": true}), None).is_err(), "a mode with `dark`");
         let refused = route(&mut app, &ctx, &theme.id, json!({"action": "settings"}), None);
-        assert_eq!(refused.unwrap_err(), "not a theme command FilmCraft runs: choose a theme in Settings ▸ Appearance");
+        assert_eq!(refused.unwrap_err(), "not a theme command MOGA Film runs: choose a theme in Settings ▸ Appearance");
         assert_eq!(app.theme.shown(&Scope::Suite), picked, "nothing changed");
         route(&mut app, &ctx, &theme.id, theme.params.clone(), None).unwrap();
         assert_eq!(app.theme.shown(&Scope::Suite).mode, Some(ModeChoice::Dark), "a theme alone is chosen");
     }
 
-    /// A fixed mode with no theme chosen for it, or with the app default, checks the theme FilmCraft shows there, not the
+    /// A fixed mode with no theme chosen for it, or with the app default, checks the theme MOGA Film shows there, not the
     /// system row.
     #[test]
     fn a_fixed_mode_with_no_theme_checks_filmcrafts_own() {

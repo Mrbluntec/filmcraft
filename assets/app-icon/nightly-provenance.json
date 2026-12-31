@@ -1,11 +1,11 @@
 {
-  "title": "FilmCraft nightly deep-background icons",
+  "title": "MOGA Film nightly deep-background icons",
   "author": "@skylartaylor",
   "license": "MIT OR Apache-2.0",
   "source_commit": null,
   "inputs": [
     {
-      "path": "assets/app-icon/hicolor/256x256/apps/ai.storyteller.filmcraft.png",
+      "path": "assets/app-icon/hicolor/256x256/apps/ec.moga.film.png",
       "sha256": "f07f1390c0467ab7e357f7bc102658caed40ec931e3614b255031c6adf555a2b",
       "purpose": "Windows/Linux native256 master"
     },

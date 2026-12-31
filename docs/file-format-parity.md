@@ -53,7 +53,7 @@ only). "Tested" names the evidence.
 ### Import an image sequence
 
 On desktop, numbered AVIF files such as `render_0001.avif` and `render_0002.avif` use the same
-import options as WebP. FilmCraft converts them to 8-bit sRGB with straight alpha. A single
+import options as WebP. MOGA Film converts them to 8-bit sRGB with straight alpha. A single
 animated AVIF file is outside this workflow.
 
 1. Put the frames in a single folder with a consistent name and number, such as `shot_0001.png`,
@@ -61,10 +61,10 @@ animated AVIF file is outside this workflow.
 2. Set **Edit ▸ Preferences ▸ Media ▸ Indeterminate Media Timebase** to the frame rate you want.
 3. Choose **File ▸ Import Image Sequence…** and select the first numbered frame you want. In the
    **Media Browser**, you can instead right-click that frame and choose **Import as Image Sequence**.
-4. FilmCraft adds one clip to the Project panel. Drag it to the Timeline as you would a video clip.
+4. MOGA Film adds one clip to the Project panel. Drag it to the Timeline as you would a video clip.
 
 The selected image sets the starting frame. If the numbering has a gap later in the sequence,
-FilmCraft holds the previous frame through that gap.
+MOGA Film holds the previous frame through that gap.
 
 For CinemaDNG, a valid frame-rate tag on the first imported frame takes precedence. For example,
 frames tagged at 23.976 fps import at that rate with a 25 fps preference. Check the imported clip's

@@ -1,6 +1,6 @@
 # Windows, Linux and macOS release-ref nightly: source preparation
 
-This is the FilmCraft port of the ArtCraft Nightly kit (PhotoCraft #16335, #16559, #16459), landed on
+This is the MOGA Film port of the ArtCraft Nightly kit (PhotoCraft #16335, #16559, #16459), landed on
 top of the Linux packaging work (`storytold/filmcraft#5225`). The producer and signer are enabled for
 supervised manual dispatch only: there is no schedule, `.github/nightly-signing-policy.json` is
 installed with the five release managers as its only manual actors, and no run has signed or
@@ -57,7 +57,7 @@ the signer caller has no platform input. The shared Linux leg runs the app's
 and signs with the stable OpenPGP key; the macOS leg runs `packaging/macos/nightly.sh --arch aarch64`
 unsigned on main, then `packaging/macos/nightly-sign.sh` (stable `import-cert.sh`, Developer ID,
 hardened runtime, notarization and stapling) and `nightly-verify.sh` from the protected `nightly-signer`
-checkout. Those scripts are owned by FilmCraft's Linux and macOS packaging authors, not by these
+checkout. Those scripts are owned by MOGA Film's Linux and macOS packaging authors, not by these
 callers. Neither leg has run on hosted runners: launch, profile isolation beside stable and the
 Launcher install still need Linux and macOS desktop QA.
 This is not a hosted no-key test, a native signing result or a working nightly feed.
@@ -65,7 +65,7 @@ This is not a hosted no-key test, a native signing result or a working nightly f
 ## Ownership and interface
 
 - `.github/workflows/nightly.yml`: manual-dispatch producer on default main, named
-  `FilmCraft unsigned nightly`, restricted to the five release managers; no signing secrets may be
+  `MOGA Film unsigned nightly`, restricted to the five release managers; no signing secrets may be
   passed or inherited.
 - `.github/workflows/nightly-dispatch.yml`: completion transport. It accepts
   only a successful same-repository/main first producer attempt, then sends only
@@ -74,7 +74,7 @@ This is not a hosted no-key test, a native signing result or a working nightly f
   No checkout, artifact parsing, application code or release environment is used here.
   Its filters are not authorization: a writer can edit main transport.
 - `.github/nightly-linux-signing-key.asc`: the stable Linux release public key, byte for byte the
-  `release-signing-key.asc` published with the newest stable FilmCraft release (one ed25519 primary key,
+  `release-signing-key.asc` published with the newest stable MOGA Film release (one ed25519 primary key,
   `2B76741B414AAD6CD33E631213A005C0B9D7C3ED`, with one signing subkey). The shared Linux verifier
   reads it from the protected `nightly-signer` checkout, never from a release asset. Public material only.
 - `.github/workflows/nightly-sign.yml`: manual-dispatch signer on `nightly-signer`, which only ever
@@ -88,7 +88,7 @@ This is not a hosted no-key test, a native signing result or a working nightly f
   request inputs are consistently `producer_run_id` and `producer_run_attempt`, while
   `tooling-revision` keeps its existing hyphen spelling. Confirm the final landed interface
   before any future pin update or activation. Unsigned inputs are `tooling-revision`, `app-name`,
-  `manual-actors` (default `[]`), `craft-fonts-ref` and `platforms`; FilmCraft's title is reviewed source,
+  `manual-actors` (default `[]`), `craft-fonts-ref` and `platforms`; MOGA Film's title is reviewed source,
   not an `app-title` input. The reusable caller grants maximum permissions only; each
   callee job must narrow them independently.
   Shared code owns attestation validation, candidate quality, archive bounds, native signing,
@@ -106,7 +106,7 @@ empty debt set or invented workflow ID, and installing it is a separate activati
 [`nightly-signing-policy.example.json`](nightly-signing-policy.example.json) is intentionally
 invalid (`null` unresolved values), not installable configuration. Its `platforms` rows do carry
 the reviewed public values: each fixed `nightly-unsigned-<platform>` artifact kind and stable's
-identities, read from the newest stable FilmCraft release (Windows Authenticode leaf subject in Windows form,
+identities, read from the newest stable MOGA Film release (Windows Authenticode leaf subject in Windows form,
 the Linux release key's primary fingerprint, and the Developer ID team `DJ6XS33FX8` from the
 macOS CLI's code signature). Install only independently
 read, reviewed real values under explicit schema `craft-nightly-release-policy/v3` (v2 top-level fields
@@ -114,7 +114,7 @@ without `platform`, `unsigned_artifact_name` and `windows_publisher_subject`, pl
 
 | Field | Required source of authority |
 |---|---|
-| `repository`, `repository_id` | Exact FilmCraft repository and authenticated numeric ID |
+| `repository`, `repository_id` | Exact MOGA Film repository and authenticated numeric ID |
 | `producer_workflow_id`, `producer_workflow_path` | Real default-branch registration ID and `.github/workflows/nightly.yml` |
 | `producer_tooling_revision`, `producer_workflow_ref` | Approved shared unsigned producer/attester commit and exact reusable path at that commit |
 | `signer_workflow_path`, `signer_tooling_revision` | `.github/workflows/nightly-sign.yml` and reviewed public shared signer commit |
@@ -242,7 +242,7 @@ folder if it is missing; a launch with neither `XDG_DATA_HOME` nor `HOME` set cr
 the folder can't be created or reached, or `XDG_DATA_HOME` is relative, they pass the path as
 written. A version or help query creates nothing. The plain Nightly tar is the exception:
 its `filmcraft` is craft-common-actions' shared launcher template, rendered for this app, whose
-default root is `${XDG_DATA_HOME:-$HOME/.local/share}/ai.storyteller.filmcraft.nightly`. A
+default root is `${XDG_DATA_HOME:-$HOME/.local/share}/ec.moga.film.nightly`. A
 first-argument `--version` or `-V` still answers, and a first-argument `--launch-profile` pair is
 forwarded unchanged; the packaged launchers also pass `--profile-root`, `--help` and `-h` through
 untouched, which the plain tar's narrower template does not.
@@ -251,7 +251,7 @@ To query the GUI version, use `--version` or `-V` alone, or pass
 `--launch-profile nightly-v1 --profile-root <dir> --version`. Callers of the older
 `--profile-root <dir> -- --version` form must omit the separator for a version query.
 After the file delimiter, `--version` and `-V` are literal filenames and start the GUI.
-The plain Linux tar wrapper keeps a caller-supplied delimiter. FilmCraft consumes it
+The plain Linux tar wrapper keeps a caller-supplied delimiter. MOGA Film consumes it
 once at the default Nightly profile. Use `./--` to open a file named `--` unambiguously.
 Options such as `--graphics <mode>` or `--demo` given through the Linux wrappers (the plain tar
 and the packaged launchers, whose profile root is the wrapper's own) stay options; only
@@ -284,7 +284,7 @@ It also checks the installed policy against the callers (paths and tooling revis
 release managers as the only manual actors in both places, platforms, candidate workflows and the
 Sonar identity). The same suite covers all three callers for the no-cache/no-platform-secret
 boundary, holds each enabled job to its exact context guard, and refuses any registered nightly
-schedule. It also rejects changed root serialization: the fixed FilmCraft nightly group and
+schedule. It also rejects changed root serialization: the fixed MOGA Film nightly group and
 `cancel-in-progress: false` must remain literal, and a `queue` entry, when present, must be `max`.
 Mutation regressions reject invalid queue values, cancellation and request-dependent groups. Packaging lint runs this suite in its
 independent contents-read-only `nightly-source-contract` job, including config-only changes;

@@ -1,4 +1,4 @@
-//! FilmCraft headless CLI: every engine command is one shell call away, for scripts and AI agents.
+//! MOGA Film headless CLI: every engine command is one shell call away, for scripts and AI agents.
 //!
 //! Run `filmcraft-cli help` for the full reference (also in docs/agents.md).
 
@@ -62,7 +62,7 @@ fn stdout_failed(e: std::io::Error) {
 }
 
 const HELP: &str = "\
-filmcraft-cli: drive FilmCraft from the shell (headless engine, or the open app)
+filmcraft-cli: drive MOGA Film from the shell (headless engine, or the open app)
 
 USAGE
   filmcraft-cli [OPTIONS] <SUBCOMMAND> [ARGS]
@@ -78,7 +78,7 @@ SUBCOMMANDS
   commands [filter] [--json]    list commands (id, label, shortcut, params)
   describe <id>                 one command as JSON (menu, shortcut, params, enabled now)
   inspect [project|sequence]    project tree or active sequence as JSON (default: both)
-  import <file>...              import media or FilmCraft projects into the current project
+  import <file>...              import media or MOGA Film projects into the current project
   export <out> [--preset name] [--format f] [--range r] [--start s --end s] [--settings json]
          [--gpu-rendering auto|off]
          [--scale f] [--quality 0-100] [--no-audio] [--queue] [--allow-offline]
@@ -99,15 +99,15 @@ SUBCOMMANDS
   probe <media> [--image-sequence]
                                 media info as JSON, with MXF / Ogg / BWF details; with
                                 --image-sequence <media> is the first numbered still of a sequence
-                                Top-level duration is integer FilmCraft ticks (254016000000 per second).
+                                Top-level duration is integer MOGA Film ticks (254016000000 per second).
                                 Convert to seconds: duration / 254016000000.0.
   bench-decode <media> [--frames N]
   mcp [--headless] [--when-closed launch|headless|error]
-                                MCP server on stdio. While agents may use FilmCraft (Settings ›
+                                MCP server on stdio. While agents may use MOGA Film (Settings ›
                                 AI Integrations), each tool call goes to the open window (found by
                                 itself: no port or token to configure); otherwise, and
                                 with --headless, --project or --demo, to a session without a window.
-                                While FilmCraft is closed, Settings › AI Integrations › When FilmCraft
+                                While MOGA Film is closed, Settings › AI Integrations › When MOGA Film
                                 Is Closed decides (--when-closed overrides it): open it, work without
                                 a window, or report an error. `mcp --bridge` is deprecated
   help                          this text
@@ -123,7 +123,7 @@ OPTIONS
                                 needs FILMCRAFT_CONTROL_TOKEN, 64 hex characters, the same value
                                 as the app's (see
                                 https://github.com/storytold/filmcraft/blob/main/docs/control-protocol.md)
-  --data-dir <dir>              FilmCraft data directory for user export presets (headless;
+  --data-dir <dir>              MOGA Film data directory for user export presets (headless;
                                 default: the app's data directory)
   --keep-going                  `run`: report failing lines and continue; without it a run stops
                                 at the first failure and skips --save / --save-as
@@ -391,7 +391,7 @@ fn desktop_launch_profile_argument(arg: &str) -> bool {
 async fn cli() {
     let raw: Vec<String> = std::env::args_os().skip(1).map(|a| a.to_string_lossy().into_owned()).collect();
     if let Some(found) = raw.iter().find(|arg| desktop_launch_profile_argument(arg)) {
-        eprintln!("filmcraft-cli: {found} belongs to the FilmCraft desktop app's Launcher profile; the CLI has no launch profile");
+        eprintln!("filmcraft-cli: {found} belongs to the MOGA Film desktop app's Launcher profile; the CLI has no launch profile");
         std::process::exit(2);
     }
     // `std::env::args` panics on an argument that is not Unicode (a Linux file name in Latin-1)
@@ -684,14 +684,14 @@ async fn cli_mcp(a: &Args) {
             usage("mcp: --bridge drives one app started with --control; it takes neither --headless nor --when-closed");
         }
         diag(format_args!(
-            "filmcraft-cli: `mcp --bridge` is deprecated and goes away in the next release: turn on agents in FilmCraft's Settings › AI Integrations and run plain `filmcraft-cli mcp`, which finds the open window by itself"
+            "filmcraft-cli: `mcp --bridge` is deprecated and goes away in the next release: turn on agents in MOGA Film's Settings › AI Integrations and run plain `filmcraft-cli mcp`, which finds the open window by itself"
         ));
         filmcraft_automation::FilmcraftMcp::bridge(addr).unwrap_or_else(|e| usage(e))
     } else if !headless {
         filmcraft_automation::FilmcraftMcp::live(live_config(a, when_closed))
     } else {
         if when_closed.is_some() {
-            usage("mcp: --when-closed decides what happens while FilmCraft is closed; this session works without a window (--headless, --project or --demo)");
+            usage("mcp: --when-closed decides what happens while MOGA Film is closed; this session works without a window (--headless, --project or --demo)");
         }
         match Backend::open(a) {
             Backend::Local(s) => filmcraft_automation::FilmcraftMcp::headless(*s),
@@ -711,7 +711,7 @@ fn live_config(a: &Args, when_closed: Option<filmcraft_automation::live::WhenApp
         .opt("--data-dir")
         .map(std::path::PathBuf::from)
         .or_else(filmcraft_engine::autosave::default_data_dir)
-        .unwrap_or_else(|| fail("mcp: can't find FilmCraft's data folder (no home folder); pass --data-dir"));
+        .unwrap_or_else(|| fail("mcp: can't find MOGA Film's data folder (no home folder); pass --data-dir"));
     let presets = data_dir.clone();
     let mut config = live::LiveConfig::new(
         data_dir,
