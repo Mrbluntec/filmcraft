@@ -95,7 +95,11 @@ pub fn build(b: HarnessBuilder<FilmcraftApp>, app: FilmcraftApp) -> AppHarness {
 }
 
 /// The app on `session`, listening on a control channel; returns the harness and the sender.
-pub fn launch(session: Session, b: HarnessBuilder<FilmcraftApp>) -> (AppHarness, Sender<ControlRequest>) {
+pub fn launch(mut session: Session, b: HarnessBuilder<FilmcraftApp>) -> (AppHarness, Sender<ControlRequest>) {
+    // Tests find controls by their English labels, whatever the system's language is.
+    if session.prefs.general.interface_language == "system" {
+        session.prefs.general.interface_language = "en".into();
+    }
     let (tx, rx) = channel();
     // built on the harness's own context: what the app keeps of it (the theme store's repaint) wakes this harness
     let harness = b.build_eframe(move |cc| {
