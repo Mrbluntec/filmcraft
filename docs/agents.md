@@ -100,7 +100,7 @@ those files.
   work without a window, or answer with an error that says to open it. A session that went headless
   stays headless, so the project doesn't move under the agent.
 - `agent_folders` tells the agent where to put files for MOGA Film and where it saves:
-  Settings › AI Integrations' folders, else `Documents/ArtCraft/Agents/MOGA Film`. MOGA Film does not
+  Settings › AI Integrations' folders, else `Documents/ArtCraft/Agents/MOGA-Film`. MOGA Film does not
   hold agents to them yet (`"confined": false`); the folder lock is
   [#4289](https://github.com/storytold/filmcraft/pull/4289).
 - Only the person changes Settings › AI Integrations: `prefs.set` and `prefs.reset` refuse the

@@ -31,8 +31,10 @@ pub use craft::control::agents::{LAUNCH_TIMEOUT, LaunchFn, mcp_flag};
 /// The id the ArtCraft Launcher's app list names MOGA Film by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "filmcraft";
 /// The app's name in the lookup's messages and in its default agent folder,
-/// `Documents/ArtCraft/Agents/MOGA Film`.
+/// `Documents/ArtCraft/Agents/MOGA-Film`.
 pub const APP_NAME: &str = "MOGA Film";
+/// The default agent folder: a plain ASCII name, which `default_folder` requires.
+pub const AGENT_FOLDER_NAME: &str = "MOGA-Film";
 /// The desktop app's file name beside the CLI (without `.exe`).
 const APP_EXE: &str = "filmcraft";
 /// The preferences file in the data folder, where Settings ▸ AI Integrations is saved.
@@ -73,7 +75,7 @@ pub struct LiveConfig {
     pub allowed: fn(&Integrations) -> bool,
     /// The session a headless call works in.
     pub open_session: OpenSessionFn,
-    /// The default agent folder for an empty folder setting (`Documents/ArtCraft/Agents/MOGA Film`);
+    /// The default agent folder for an empty folder setting (`Documents/ArtCraft/Agents/MOGA-Film`);
     /// tests replace it.
     pub default_folder: Option<PathBuf>,
 }
@@ -87,7 +89,7 @@ impl LiveConfig {
             launch_timeout: LAUNCH_TIMEOUT,
             allowed: agents_allowed_now,
             open_session,
-            default_folder: agents::default_folder(APP_NAME),
+            default_folder: agents::default_folder(AGENT_FOLDER_NAME),
         }
     }
 }
@@ -168,4 +170,14 @@ impl Live {
 /// streams: the CLI's carry the MCP protocol, and the app must outlive the MCP client).
 pub fn launcher(cli: &Path) -> Option<LaunchFn> {
     agents::launcher(cli, APP_EXE)
+}
+
+#[cfg(test)]
+mod agent_folder_tests {
+    /// The default folder takes plain ASCII names only, and the app's name has a space.
+    #[test]
+    fn the_default_agent_folder_takes_the_folder_name() {
+        let folder = super::agents::default_folder(super::AGENT_FOLDER_NAME);
+        assert!(folder.is_some_and(|folder| folder.ends_with("ArtCraft/Agents/MOGA-Film")));
+    }
 }
