@@ -62,7 +62,49 @@ use serde_json::Value;
 
 pub use atomic::{atomic_write, atomic_write_new, atomic_write_no_follow, atomic_write_with};
 
-pub use craft_fcproj_format::{FORMAT_ID, FormatError, MIGRATIONS, Migration, OLDEST_SCHEMA, SCHEMA_VERSION, detect_version, migrate_with};
+pub use craft_fcproj_format::{FORMAT_ID, MIGRATIONS, Migration, OLDEST_SCHEMA, SCHEMA_VERSION, detect_version, migrate_with};
+
+/// Why a project file can't be read: the shared reader's errors, in messages that name this app.
+#[derive(Debug)]
+pub enum FormatError {
+    NotAProject(String),
+    TooNew { found: u32, supported: u32 },
+    TooOld { found: u32, oldest: u32 },
+    Migration { from: u32, msg: String },
+    Corrupt(String),
+}
+
+impl std::fmt::Display for FormatError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::NotAProject(why) => write!(f, "not a MOGA Film project: {why}"),
+            Self::TooNew { found, supported } => write!(
+                f,
+                "this project was saved by a newer version of MOGA Film (project schema v{found}); this build reads up to v{supported}. Update MOGA Film to open it."
+            ),
+            Self::TooOld { found, oldest } => {
+                write!(f, "project schema v{found} is too old for this build (oldest supported: v{oldest})")
+            }
+            Self::Migration { from, msg } => write!(f, "upgrading project from schema v{from} to v{}: {msg}", from + 1),
+            Self::Corrupt(why) => write!(f, "project file is damaged: {why}"),
+        }
+    }
+}
+
+impl std::error::Error for FormatError {}
+
+impl From<craft_fcproj_format::FormatError> for FormatError {
+    fn from(e: craft_fcproj_format::FormatError) -> Self {
+        use craft_fcproj_format::FormatError as Shared;
+        match e {
+            Shared::NotAProject(why) => Self::NotAProject(why),
+            Shared::TooNew { found, supported } => Self::TooNew { found, supported },
+            Shared::TooOld { found, oldest } => Self::TooOld { found, oldest },
+            Shared::Migration { from, msg } => Self::Migration { from, msg },
+            Shared::Corrupt(why) => Self::Corrupt(why),
+        }
+    }
+}
 
 /// Largest project file this build will read (256 MiB). Project JSON is read whole, so
 /// larger files would commit several times their size in memory before validation.

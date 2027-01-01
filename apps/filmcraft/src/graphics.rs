@@ -41,7 +41,7 @@ fn failure_message_for(error: &str, failed: &[(Mode, String)], log: Option<&Path
         let names: Vec<String> = ladder.iter().map(|m| format!("--graphics {}", m.name())).collect();
         msg.push_str(&format!(" To choose a graphics mode yourself, start MOGA Film with {}.", names.join(", ")));
     }
-    msg.push_str(&format!("\n\nFilmCraft {} ({} {})", env!("CARGO_PKG_VERSION"), std::env::consts::OS, std::env::consts::ARCH));
+    msg.push_str(&format!("\n\nMOGA Film {} ({} {})", env!("CARGO_PKG_VERSION"), std::env::consts::OS, std::env::consts::ARCH));
     if let Some(log) = log {
         msg.push_str(&format!("\nDetails are in {}", log.display()));
     }
