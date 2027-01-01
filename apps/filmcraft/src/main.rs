@@ -499,10 +499,8 @@ fn native_options(agent: bool) -> eframe::NativeOptions {
     let (stable, nightly): (&[u8], &[u8]) =
         (include_bytes!("../../../assets/app-icon/filmcraft-macos-512.png"), include_bytes!("../../../assets/app-icon/filmcraft-nightly-macos-512.png"));
     #[cfg(not(target_os = "macos"))]
-    let (stable, nightly): (&[u8], &[u8]) = (
-        include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ec.moga.film.png"),
-        include_bytes!("../../../assets/app-icon/filmcraft-nightly.png"),
-    );
+    let (stable, nightly): (&[u8], &[u8]) =
+        (include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ec.moga.film.png"), include_bytes!("../../../assets/app-icon/filmcraft-nightly.png"));
     let png = if build_flavor::COMPILED == build_flavor::BuildFlavor::NightlyV1 { nightly } else { stable };
     let defaults = craft::behavior::placement::Defaults::new([1600.0, 980.0], [900.0, 560.0]);
     let mut spec = craft::ui::shell::app::AppSpec::new(filmcraft_ui_egui::os_window::app_id(), filmcraft_ui_egui::os_window::name(), defaults)
