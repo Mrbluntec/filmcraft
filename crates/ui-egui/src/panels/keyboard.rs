@@ -143,7 +143,7 @@ pub const COMMANDS: &[UiCommand] = &[
 ];
 
 /// MOGA Film's documentation (Help ▸ MOGA Film Help…, F1).
-pub const HELP_URL: &str = "https://github.com/storytold/filmcraft/tree/main/docs";
+pub const HELP_URL: &str = "https://github.com/Mrbluntec/filmcraft/tree/main/docs";
 
 pub(super) const HEIGHT_STEP: f32 = 12.0;
 pub(crate) const MIN_TRACK_H: f32 = 24.0;
