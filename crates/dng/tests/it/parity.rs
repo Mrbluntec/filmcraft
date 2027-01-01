@@ -51,6 +51,9 @@ fn fixtures() -> Vec<(&'static str, Vec<u8>)> {
     let mut out = Vec::new();
     let (w, h) = (26, 18);
     let base = || Options { width: w, height: h, main_tags: colour(), ..Default::default() };
+    // The writer names the app as the camera and the hashes cover it: these samples keep the name
+    // the app had when they were recorded.
+    let first_name = || (tags::UNIQUE_CAMERA_MODEL, Value::Ascii("FilmCraft Synthetic".into()));
     out.push(("bayer16 strips", write(&noise(w * h, 65535, 1), &Options { layout: Layout::Strips { rows: 5 }, ..base() })));
     out.push((
         "bayer12 big-endian preview subifd bggr",
@@ -154,14 +157,14 @@ fn fixtures() -> Vec<(&'static str, Vec<u8>)> {
                 cfa: None,
                 compression: Compression::LossyJpeg { quality: 75 },
                 layout: Layout::Strips { rows: 16 },
-                main_tags: vec![],
+                main_tags: vec![first_name()],
                 ..base()
             },
         ),
     ));
     out.push((
         "monochrome 16",
-        write(&noise(w * h, 65535, 10), &Options { cfa: None, main_tags: vec![(tags::BASELINE_EXPOSURE, Value::srationals(&[-0.5]))], ..base() }),
+        write(&noise(w * h, 65535, 10), &Options { cfa: None, main_tags: vec![first_name(), (tags::BASELINE_EXPOSURE, Value::srationals(&[-0.5]))], ..base() }),
     ));
     out.push((
         "6x6 cfa",
