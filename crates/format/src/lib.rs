@@ -755,8 +755,8 @@ mod tests {
         assert_eq!(out["trail"], "a");
         let out = migrate_with(table, serde_json::json!({"x": 1}), 4).unwrap();
         assert_eq!(out, serde_json::json!({"x": 1}));
-        assert!(matches!(migrate_with(table, serde_json::json!({}), 5), Err(FormatError::TooNew { found: 5, supported: 4 })));
+        assert!(matches!(migrate_with(table, serde_json::json!({}), 5), Err(craft_fcproj_format::FormatError::TooNew { found: 5, supported: 4 })));
         let e = migrate_with(&[a, fail], serde_json::json!({}), 1).unwrap_err();
-        assert!(matches!(e, FormatError::Migration { from: 2, .. }), "{e}");
+        assert!(matches!(e, craft_fcproj_format::FormatError::Migration { from: 2, .. }), "{e}");
     }
 }
